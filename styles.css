@@ -1,0 +1,305 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
+
+:root {
+  --purple-100: hsl(254, 88%, 90%);
+  --purple-500: hsl(256, 67%, 59%);
+  --yellow-100: hsl(31, 66%, 93%);
+  --yellow-500: hsl(39, 100%, 71%);
+  --white: hsl(0, 0%, 100%);
+  --black: hsl(0, 0%, 7%);
+
+  --font-Sans: "DM-Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-Sans);
+  background-color: rgb(228, 227, 227);
+  padding: 2.5rem;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.social-media-rating {
+  background: var(--purple-500);
+  text-align: center;
+  padding: 2rem;
+  border-radius: 1rem;
+
+  .rating-heading {
+    color: var(--white);
+    font-size: 2.5rem;
+  }
+  .rating-heading > span {
+    color: var(--yellow-500);
+  }
+  .rating-image {
+    width: 100%;
+  }
+  .reviews-container {
+    margin-block: 1rem;
+  }
+  .rating-review {
+    color: var(--white);
+  }
+}
+
+.account-card {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: 1rem;
+  .account-card-image {
+    width: 100%;
+  }
+  .account-card-text {
+    font-size: 1.2rem;
+    color: var(--black);
+    font-weight: 500;
+  }
+}
+
+.schedule-card {
+  background: var(--yellow-500);
+  padding-inline: 1rem;
+  padding-block-start: 1rem;
+  font-size: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-radius: 1rem;
+  font-weight: 500;
+  .schedule-image {
+    width: 50%;
+  }
+}
+
+.media-schedule-card {
+  background-color: var(--purple-100);
+  padding: 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-radius: 1rem;
+
+  .media-schedule-image {
+    width: 100%;
+  }
+
+  .media-schedule-heading {
+    font-size: 1.3rem;
+  }
+
+  .media-schedule-paragraph {
+    font-size: 1.1rem;
+  }
+}
+
+.grow-followers-card {
+  background-color: var(--purple-500);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 1rem;
+  text-align: center;
+  border-radius: 1rem;
+
+  .grow-followers-stats {
+    width: 100%;
+  }
+
+  .grow-followers-paragraph {
+    font-size: 2rem;
+    color: var(--white);
+  }
+}
+
+.audience-growth-card {
+  background-color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 1rem;
+
+  .audience-growth-image {
+    width: 60%;
+  }
+
+  .audience-growth-paragraph {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    font-size: 2rem;
+
+    span {
+      font-size: 1rem;
+    }
+  }
+}
+
+.create-content-card {
+  background: var(--yellow-100);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 1.5rem;
+  border-radius: 1rem;
+
+  .create-post-image {
+    width: 60%;
+  }
+
+  em {
+    color: var(--purple-500);
+  }
+}
+
+.write-content-card {
+  background-color: var(--yellow-500);
+  padding: 2rem;
+  font-size: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-radius: 1rem;
+
+  img {
+    width: 90%;
+  }
+}
+
+@media (min-width: 1024px) {
+  body {
+    height: 100vh;
+    width: 1024px;
+    margin-inline: auto;
+  }
+  .container {
+    display: grid;
+    height: 70vh;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 2fr 5fr;
+    grid-template-areas:
+      "create media media schedule"
+      "create manage maintain schedule"
+      "write manage maintain schedule"
+      "write audience grow grow";
+  }
+
+  .social-media-rating {
+    grid-area: media;
+
+    .rating-heading {
+      font-size: 3rem;
+    }
+
+    p {
+      color: var(--purple-100);
+    }
+
+    .rating-image {
+      width: 30%;
+    }
+  }
+
+  .account-card {
+    grid-area: manage;
+
+    .account-card-text {
+      font-size: 1.5rem;
+    }
+  }
+
+  .schedule-card {
+    grid-area: maintain;
+    overflow: hidden;
+
+    .schedule-image {
+      width: 70%;
+    }
+  }
+
+  .media-schedule-card {
+    grid-area: schedule;
+    padding-left: 3rem;
+    padding-block: 2rem;
+
+    .media-schedule-heading {
+      font-size: 1.5rem;
+      font-weight: 500;
+      text-align: start;
+    }
+
+    .media-schedule-paragraph {
+      text-align: start;
+    }
+  }
+
+  .grow-followers-card {
+    grid-area: grow;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+
+    .grow-followers-paragraph {
+      font-size: 2rem;
+      text-align: start;
+    }
+
+    img {
+      width: 40%;
+    }
+  }
+
+  .audience-growth-card {
+    grid-area: audience;
+
+    .audience-growth-paragraph {
+      font-size: 2.5rem;
+    }
+
+    .audience-growth-image {
+      width: 70%;
+    }
+
+    height: fit-content;
+  }
+
+  .create-content-card {
+    grid-area: create;
+
+    p {
+      font-size: 1.7rem;
+    }
+
+    .create-post-image {
+      width: 77%;
+    }
+  }
+
+  .write-content-card {
+    grid-area: write;
+
+    height: fit-content;
+
+    p {
+      font-size: 2rem;
+    }
+
+    img {
+      width: 100%;
+    }
+  }
+}
